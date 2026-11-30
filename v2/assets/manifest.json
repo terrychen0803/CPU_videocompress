@@ -1,0 +1,897 @@
+{
+  "protocol": "pre6g_cpu_pilot_v2.1",
+  "duration_s": 60,
+  "fps": 30,
+  "sources": [
+    {
+      "file": "BBB.mp4",
+      "sha256": "37f0ff251a606c2dcfa26c19fe6bf843234b4e7a8889cfab50bc26f644e55520",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 3840,
+            "height": 2160,
+            "avg_frame_rate": "30/1",
+            "duration": "634.533333",
+            "nb_frames": "19036"
+          }
+        ],
+        "format": {
+          "duration": "634.600000"
+        }
+      },
+      "attribution": "Big Buck Bunny / Blender Foundation / CC BY 3.0"
+    },
+    {
+      "file": "SINTEL.webm",
+      "sha256": "492e1da7614b03c948c27f8e68b9f4dcfc679c66d6ff9b41eb1ea09bd1725dc3",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "vp8",
+            "width": 4096,
+            "height": 1744,
+            "avg_frame_rate": "1000/1"
+          }
+        ],
+        "format": {
+          "duration": "888.035000"
+        }
+      },
+      "attribution": "Sintel / Blender Foundation / CC BY 3.0 / https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm"
+    }
+  ],
+  "candidates": [
+    {
+      "source_index": 0,
+      "start_s": 60,
+      "motion_score": 8.89914367335563
+    },
+    {
+      "source_index": 0,
+      "start_s": 120,
+      "motion_score": 6.984569630248978
+    },
+    {
+      "source_index": 0,
+      "start_s": 180,
+      "motion_score": 11.7113549795615
+    },
+    {
+      "source_index": 0,
+      "start_s": 240,
+      "motion_score": 10.758776941657377
+    },
+    {
+      "source_index": 0,
+      "start_s": 300,
+      "motion_score": 12.909607255667039
+    },
+    {
+      "source_index": 1,
+      "start_s": 60,
+      "motion_score": 9.155905332590116
+    },
+    {
+      "source_index": 1,
+      "start_s": 120,
+      "motion_score": 9.040519091415831
+    },
+    {
+      "source_index": 1,
+      "start_s": 180,
+      "motion_score": 14.972793571163136
+    },
+    {
+      "source_index": 1,
+      "start_s": 240,
+      "motion_score": 25.800473104793756
+    },
+    {
+      "source_index": 1,
+      "start_s": 300,
+      "motion_score": 27.061386101820883
+    }
+  ],
+  "selection": {
+    "V01": {
+      "source_index": 0,
+      "start_s": 120,
+      "motion_score": 6.984569630248978
+    },
+    "V02": {
+      "source_index": 1,
+      "start_s": 300,
+      "motion_score": 27.061386101820883
+    }
+  },
+  "files": {
+    "V01_720p.mp4": {
+      "sha256": "cddba8e374f6503e6528a0bc4658a7aeefb9ee74e4dc6c351552590394775cca",
+      "frames": 1800,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720,
+            "avg_frame_rate": "30/1",
+            "duration": "60.000000",
+            "nb_frames": "1800"
+          }
+        ],
+        "format": {
+          "duration": "60.000000"
+        }
+      },
+      "source": {
+        "source_index": 0,
+        "start_s": 120,
+        "motion_score": 6.984569630248978
+      }
+    },
+    "V01_1080p.mp4": {
+      "sha256": "6ff11788def3a4670484e432cdc4cd62791610412224e2e2ba44594e2020bc62",
+      "frames": 1800,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "30/1",
+            "duration": "60.000000",
+            "nb_frames": "1800"
+          }
+        ],
+        "format": {
+          "duration": "60.000000"
+        }
+      },
+      "source": {
+        "source_index": 0,
+        "start_s": 120,
+        "motion_score": 6.984569630248978
+      }
+    },
+    "V01_4k.mp4": {
+      "sha256": "711744ce96565436638eb1c6d2f7f07684a62c48de5fabb1c622d4c0c56f915f",
+      "frames": 1800,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 3840,
+            "height": 2160,
+            "avg_frame_rate": "30/1",
+            "duration": "60.000000",
+            "nb_frames": "1800"
+          }
+        ],
+        "format": {
+          "duration": "60.000000"
+        }
+      },
+      "source": {
+        "source_index": 0,
+        "start_s": 120,
+        "motion_score": 6.984569630248978
+      }
+    },
+    "V02_720p.mp4": {
+      "sha256": "cfb7787708eae121b7585df986ed8dcd7e749cd15b9ab2e82b917487e2acf321",
+      "frames": 1800,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720,
+            "avg_frame_rate": "30/1",
+            "duration": "60.000000",
+            "nb_frames": "1800"
+          }
+        ],
+        "format": {
+          "duration": "60.000000"
+        }
+      },
+      "source": {
+        "source_index": 1,
+        "start_s": 300,
+        "motion_score": 27.061386101820883
+      }
+    },
+    "V02_1080p.mp4": {
+      "sha256": "6b72c955cb71d59d70c6c863bcae77131223f62fe8a24dcc2752b87ccfece9c8",
+      "frames": 1800,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "30/1",
+            "duration": "60.000000",
+            "nb_frames": "1800"
+          }
+        ],
+        "format": {
+          "duration": "60.000000"
+        }
+      },
+      "source": {
+        "source_index": 1,
+        "start_s": 300,
+        "motion_score": 27.061386101820883
+      }
+    },
+    "V02_4k.mp4": {
+      "sha256": "3c9d08e479494abd6938eb99c100b9cf0535a4611d1cb526f30fe7a4a6feabc2",
+      "frames": 1800,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 3840,
+            "height": 2160,
+            "avg_frame_rate": "30/1",
+            "duration": "60.000000",
+            "nb_frames": "1800"
+          }
+        ],
+        "format": {
+          "duration": "60.000000"
+        }
+      },
+      "source": {
+        "source_index": 1,
+        "start_s": 300,
+        "motion_score": 27.061386101820883
+      }
+    }
+  },
+  "workloads": [
+    {
+      "id": "P01_N",
+      "base": "P01",
+      "video": "V01",
+      "resolution": "720p",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P02_N",
+      "base": "P02",
+      "video": "V01",
+      "resolution": "720p",
+      "codec": "libx264",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P03_N",
+      "base": "P03",
+      "video": "V01",
+      "resolution": "720p",
+      "codec": "libx265",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P04_N",
+      "base": "P04",
+      "video": "V01",
+      "resolution": "720p",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P05_N",
+      "base": "P05",
+      "video": "V01",
+      "resolution": "1080p",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P06_N",
+      "base": "P06",
+      "video": "V01",
+      "resolution": "1080p",
+      "codec": "libx264",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P07_N",
+      "base": "P07",
+      "video": "V01",
+      "resolution": "1080p",
+      "codec": "libx265",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P08_N",
+      "base": "P08",
+      "video": "V01",
+      "resolution": "1080p",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P09_N",
+      "base": "P09",
+      "video": "V01",
+      "resolution": "4k",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P10_N",
+      "base": "P10",
+      "video": "V01",
+      "resolution": "4k",
+      "codec": "libx264",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P11_N",
+      "base": "P11",
+      "video": "V01",
+      "resolution": "4k",
+      "codec": "libx265",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P12_N",
+      "base": "P12",
+      "video": "V01",
+      "resolution": "4k",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P13_N",
+      "base": "P13",
+      "video": "V02",
+      "resolution": "720p",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P14_N",
+      "base": "P14",
+      "video": "V02",
+      "resolution": "720p",
+      "codec": "libx264",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P15_N",
+      "base": "P15",
+      "video": "V02",
+      "resolution": "720p",
+      "codec": "libx265",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P16_N",
+      "base": "P16",
+      "video": "V02",
+      "resolution": "720p",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P17_N",
+      "base": "P17",
+      "video": "V02",
+      "resolution": "1080p",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P18_N",
+      "base": "P18",
+      "video": "V02",
+      "resolution": "1080p",
+      "codec": "libx264",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P19_N",
+      "base": "P19",
+      "video": "V02",
+      "resolution": "1080p",
+      "codec": "libx265",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P20_N",
+      "base": "P20",
+      "video": "V02",
+      "resolution": "1080p",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P21_N",
+      "base": "P21",
+      "video": "V02",
+      "resolution": "4k",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P22_N",
+      "base": "P22",
+      "video": "V02",
+      "resolution": "4k",
+      "codec": "libx264",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P23_N",
+      "base": "P23",
+      "video": "V02",
+      "resolution": "4k",
+      "codec": "libx265",
+      "preset": "fast",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P24_N",
+      "base": "P24",
+      "video": "V02",
+      "resolution": "4k",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "native",
+      "quota": null,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P01_Q2",
+      "base": "P01",
+      "video": "V01",
+      "resolution": "720p",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "quota",
+      "quota": 2,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P01_Q4",
+      "base": "P01",
+      "video": "V01",
+      "resolution": "720p",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "quota",
+      "quota": 4,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P01_Q8",
+      "base": "P01",
+      "video": "V01",
+      "resolution": "720p",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "quota",
+      "quota": 8,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P01_P4",
+      "base": "P01",
+      "video": "V01",
+      "resolution": "720p",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "pinned",
+      "quota": null,
+      "physical_cores": 4,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P07_Q2",
+      "base": "P07",
+      "video": "V01",
+      "resolution": "1080p",
+      "codec": "libx265",
+      "preset": "fast",
+      "resource_mode": "quota",
+      "quota": 2,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P07_Q4",
+      "base": "P07",
+      "video": "V01",
+      "resolution": "1080p",
+      "codec": "libx265",
+      "preset": "fast",
+      "resource_mode": "quota",
+      "quota": 4,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P07_Q8",
+      "base": "P07",
+      "video": "V01",
+      "resolution": "1080p",
+      "codec": "libx265",
+      "preset": "fast",
+      "resource_mode": "quota",
+      "quota": 8,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P07_P4",
+      "base": "P07",
+      "video": "V01",
+      "resolution": "1080p",
+      "codec": "libx265",
+      "preset": "fast",
+      "resource_mode": "pinned",
+      "quota": null,
+      "physical_cores": 4,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P12_Q2",
+      "base": "P12",
+      "video": "V01",
+      "resolution": "4k",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "quota",
+      "quota": 2,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P12_Q4",
+      "base": "P12",
+      "video": "V01",
+      "resolution": "4k",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "quota",
+      "quota": 4,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P12_Q8",
+      "base": "P12",
+      "video": "V01",
+      "resolution": "4k",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "quota",
+      "quota": 8,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P12_P4",
+      "base": "P12",
+      "video": "V01",
+      "resolution": "4k",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "pinned",
+      "quota": null,
+      "physical_cores": 4,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P16_Q2",
+      "base": "P16",
+      "video": "V02",
+      "resolution": "720p",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "quota",
+      "quota": 2,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P16_Q4",
+      "base": "P16",
+      "video": "V02",
+      "resolution": "720p",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "quota",
+      "quota": 4,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P16_Q8",
+      "base": "P16",
+      "video": "V02",
+      "resolution": "720p",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "quota",
+      "quota": 8,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P16_P4",
+      "base": "P16",
+      "video": "V02",
+      "resolution": "720p",
+      "codec": "libx265",
+      "preset": "slow",
+      "resource_mode": "pinned",
+      "quota": null,
+      "physical_cores": 4,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P18_Q2",
+      "base": "P18",
+      "video": "V02",
+      "resolution": "1080p",
+      "codec": "libx264",
+      "preset": "slow",
+      "resource_mode": "quota",
+      "quota": 2,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P18_Q4",
+      "base": "P18",
+      "video": "V02",
+      "resolution": "1080p",
+      "codec": "libx264",
+      "preset": "slow",
+      "resource_mode": "quota",
+      "quota": 4,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P18_Q8",
+      "base": "P18",
+      "video": "V02",
+      "resolution": "1080p",
+      "codec": "libx264",
+      "preset": "slow",
+      "resource_mode": "quota",
+      "quota": 8,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P18_P4",
+      "base": "P18",
+      "video": "V02",
+      "resolution": "1080p",
+      "codec": "libx264",
+      "preset": "slow",
+      "resource_mode": "pinned",
+      "quota": null,
+      "physical_cores": 4,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P21_Q2",
+      "base": "P21",
+      "video": "V02",
+      "resolution": "4k",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "quota",
+      "quota": 2,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P21_Q4",
+      "base": "P21",
+      "video": "V02",
+      "resolution": "4k",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "quota",
+      "quota": 4,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P21_Q8",
+      "base": "P21",
+      "video": "V02",
+      "resolution": "4k",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "quota",
+      "quota": 8,
+      "physical_cores": null,
+      "crf": 23,
+      "threads": "auto"
+    },
+    {
+      "id": "P21_P4",
+      "base": "P21",
+      "video": "V02",
+      "resolution": "4k",
+      "codec": "libx264",
+      "preset": "fast",
+      "resource_mode": "pinned",
+      "quota": null,
+      "physical_cores": 4,
+      "crf": 23,
+      "threads": "auto"
+    }
+  ],
+  "generator": {
+    "argv": [
+      "ffmpeg",
+      "-version"
+    ],
+    "returncode": 0,
+    "output": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers\nbuilt with gcc 13 (Ubuntu 13.2.0-23ubuntu3)\nconfiguration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared\nlibavutil      58. 29.100 / 58. 29.100\nlibavcodec     60. 31.102 / 60. 31.102\nlibavformat    60. 16.100 / 60. 16.100\nlibavdevice    60.  3.100 / 60.  3.100\nlibavfilter     9. 12.100 /  9. 12.100\nlibswscale      7.  5.100 /  7.  5.100\nlibswresample   4. 12.100 /  4. 12.100\nlibpostproc    57.  3.100 / 57.  3.100\n"
+  }
+}

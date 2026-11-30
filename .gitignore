@@ -20,3 +20,36 @@ results/*
 .DS_Store
 .vscode/
 .idea/
+
+# V2: immutable media, raw telemetry, local archives and machine metadata
+assets/*.mp4
+**/assets/*.mp4
+**/sources/
+**/exports/
+**/derived/
+**/runs/
+*.sqlite
+*.sqlite-*
+*.db
+*.nsys-rep
+*.qdrep
+*.tar
+*.tar.gz
+*.tar.zst
+**/run_config.json
+**/environment.json
+**/collection_summary.json
+**/discovery.json
+**/discovery.txt
+*.pem
+*.key
+.env
+.env.*
+
+# Only explicitly reviewed, aggregate public results
+!results/RTX3090_pilot/
+results/RTX3090_pilot/*
+!results/RTX3090_pilot/summary.json
+!results/RTX3090_pilot/labels.csv
+!results/RTX3090_pilot/window_coverage.csv
+!results/RTX3090_pilot/README.md
