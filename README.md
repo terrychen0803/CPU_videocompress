@@ -1,372 +1,48 @@
 # CPU Video Compression Runtime Prediction
 
-This repository contains the first-stage data collection pipeline for the **CPU Compute-Bound** workload in the Pre-6G runtime/resource prediction study.
+此 Repository 是 **Pre-6G 四大任務 Runtime Prediction** 的第一類 **CPU Compute-intensive Workload**：FFmpeg 軟體解碼與 libx264/libx265 編碼。研究對象是完整工作負載的 runtime/resource prediction，與 WCNC 的 GPU Operator-level Prediction 研究分開。
 
-The representative workload is **FFmpeg software video encoding** using `libx264` and `libx265`. The primary profiler is now **NVIDIA Nsight Systems (`nsys`)**, so the CPU experiment follows the same tooling philosophy as the existing GPU workload experiments:
+已實機驗證的 CPU Video Compression V2 Pilot 位於 [v2/](v2/README.md)。原本的 `scripts/`、`workloads/`、`analysis/` 與 V1 指令保持可用；舊說明完整保存於 [V1 README](docs/V1_README.md)。V1 的 synthetic input、18 workloads、looped dry run 不適用於 V2，兩版資料不可混用。
 
-```text
-Workload configuration
-        |
-        +--> Full baseline run (no profiler)
-        |       -> ground-truth runtime / encoding FPS
-        |
-        +--> Short marker-free Nsight Systems run
-                -> CPU event time series + scheduling activity
-                -> behavior / temporal / periodic features
-                -> runtime/FPS prediction
-```
+V2 固定兩個獨立來源 V01/V02、720p/1080p/4K、libx264/libx265、fast/slow、CRF 23、30 FPS、60 秒／1800 frames。Native 有 24 組；6 個 anchor 各有 Q2、Q4、Q8、P4，合計 48 組。每組為三次完整 Ground Truth 與一次最長觀測 35 秒的 Dry Run，Encoder Flush 另給 300 秒。Encoder Threads 為 auto，沒有人工指定執行緒數。
 
-## 1. Pilot workload matrix
+## 部署入口
 
-The first pilot uses one fixed video content and varies only:
-
-- Resolution: 1080p / 1440p / 4K
-- Codec: H.264 (`libx264`) / H.265 (`libx265`)
-- Preset: fast / medium / slow
-
-This gives:
-
-```text
-3 resolutions x 2 codecs x 3 presets = 18 workloads
-```
-
-Fixed parameters:
-
-- FPS: 30
-- CRF: 23
-- Audio: disabled
-- Threads: FFmpeg/encoder default
-- Pixel format: yuv420p
-
-Definitions are stored in `workloads/workloads.csv`.
-
-## 2. Repository structure
-
-```text
-CPU_videocompress/
-├── inputs/                       # generated input videos (not committed)
-├── workloads/
-│   └── workloads.csv
-├── scripts/
-│   ├── check_prerequisites.sh
-│   ├── discover_nsys_cpu.sh
-│   ├── generate_inputs.sh
-│   ├── collect_environment.sh
-│   ├── run_baseline.py
-│   ├── run_dryrun_nsys.py        # PRIMARY dry-run collector
-│   └── run_dryrun_perf.py        # legacy/reference collector only
-├── analysis/
-│   ├── README.md
-│   └── inspect_nsys_sqlite.py
-├── runs/
-├── results/
-├── requirements.txt
-└── .gitignore
-```
-
-## 3. Why Nsight Systems can be used for the CPU experiment
-
-On Linux, Nsight Systems uses the Linux perf subsystem for CPU profiling. The useful collection modes for this project are:
-
-- CPU hardware event sampling: CPU cycles, instructions retired, and additional branch/cache events when supported by the target CPU.
-- CPU context-switch tracing: scheduling activity for the FFmpeg process tree.
-- Optional CPU IP/backtrace sampling for function-level analysis.
-- OS events when exposed by the target platform.
-
-The exact event list is **CPU dependent**. Intel and AMD systems must therefore be queried on each node before the full experiment.
-
-For the first cross-CPU pilot, the primary common event pair is:
-
-```text
-CPU Cycles
-Instructions Retired
-```
-
-which supports:
-
-```text
-IPC = Instructions Retired / CPU Cycles
-```
-
-Branch, branch-miss, cache-reference, cache-miss, page-fault, and frequency-related signals are added only when Nsight Systems reports them as supported on that node.
-
-### Important limitation
-
-Nsight Systems CPU hardware event sampling is collected **system-wide across CPU cores**, not directly attributed to an individual process/thread. Process-tree context-switch tracing is collected separately.
-
-Therefore the first workload-characterization experiments should run on an otherwise quiet node. Later experiments with background loading can intentionally treat the system-wide signals as node-state features.
-
-## 4. Prerequisites
-
-Ubuntu/Linux is assumed.
-
-FFmpeg:
+需要 Linux、Python 3（標準函式庫即可）、FFmpeg/ffprobe（含 libx264、libx265）、Nsight Systems、systemd、cgroup v2、sudo、tmux。實驗需由一般使用者執行。新節點接收相同六部影片，核對 SHA256；不要重新生成。
 
 ```bash
-sudo apt update
-sudo apt install ffmpeg
+# 已將 portable bundle 解壓到 Repository，或經 SCP 放好 v2/assets/*.mp4
+cd v2
+python3 pilot.py verify
+python3 pilot.py preflight --out runs/discovery --pmu-api legacy
+# 依本機 discovery.txt 核對七個 event 的 ID 與意義，不能照抄其他 CPU。
+export PMU_EVENTS='填入本機核對的七個事件'
+tmux new -s cpu-v2
+# tmux 內執行；第一次只收正式 P01_N，其資料會在續跑時自動跳過。
+bash collect.sh --phase native --only P01_N --events "$PMU_EVENTS" --out runs/NODE_native_20261130
+bash collect.sh --phase native --events "$PMU_EVENTS" --out runs/NODE_native_20261130
 ```
 
-Nsight Systems must already be installed. The scripts search in this order:
+完整可操作的 RTX4090／RTX5090 指令、打包與 PMU 驗收見 [跨節點部署](docs/MULTI_NODE_DEPLOYMENT.md)。`PMU_EVENTS` 必須在 tmux shell 內可用；使用同一套 `--events`、`--pmu-api`、輸出目錄續跑。新版本 SHA256 不可覆蓋舊 run_config。
 
-1. `NSYS_BIN` environment variable
-2. `nsys` in `PATH`
-3. `/opt/nvidia/nsight-systems-cli/2026.4.1/target-linux-x64/nsys`
+## RTX3090 正式結果
 
-For the known 2026.4.1 installation:
+[公開結果與驗收證據](results/RTX3090_pilot/README.md) 來自 `RTX3090_pilot_final`，由唯讀 SQLite 重新計算，沒有修改實驗原始資料。
 
-```bash
-export NSYS_BIN=/opt/nvidia/nsight-systems-cli/2026.4.1/target-linux-x64/nsys
-```
+| 指標 | 結果 |
+|---|---:|
+| Configurations（N/Q2/Q4/Q8/P4） | 48（24/6/6/6/6） |
+| Ground Truth / Dry Run / Total Cells | 144 / 48 / 192 |
+| Runtime Labels / 有效 Feature Windows | 48 / 203 |
+| 2 / 5 / 10 / 20 / 30 秒有效窗口 | 48 / 47 / 41 / 35 / 32 |
+| 最終採用 Forced Kill / Conditional Acceptance | 0 / 0 |
 
-Create the Python environment:
+P12_Q2、P12_Q4 使用 300 秒 Flush Grace 成功重收 D01；P18_Q2 重收後補齊 2 秒窗口。三組 Ground Truth 沿用原始資料，沒有把 Recovery 複製的 Ground Truth 重複計數。final 是混合來源的唯讀分析資料集，其原 run_config SHA256 與 Recovery SHA256 分別保存於公開 summary 的雜湊欄位，不能用新版 Collector 續寫 final。
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+## 分析與限制
 
-Check the node:
+[實驗協議](docs/CPU_V2_EXPERIMENT_PROTOCOL.md)、[資料 Schema](docs/CPU_V2_DATA_SCHEMA.md)、[Changelog](CHANGELOG.md) 說明完整資料契約。特徵使用 100 ms PMU 原始 interval，重整到 500 ms，固定 2/5/10/20/30 秒前綴，70% Coverage。停止請求後的 Encoder Flush 不進特徵；短任務自然結束，沒有補零或循環影片。
 
-```bash
-bash scripts/check_prerequisites.sh
-```
+PMU 是 **System-wide Counters**；Quota cgroup 包含 Collector、Profiler 與 FFmpeg，額外 CPU 競爭尚未完成校正。現階段只有兩個獨立動畫來源與一個實測節點，不足以宣稱跨內容或跨 CPU 泛化。RTX4090、RTX5090、GB10 的 PMU、Nsight schema 與 overhead 必須各自實測；GB10 禁止直接使用 Intel event ID，不支援的 Counter 不可填零。
 
-For system-wide hardware event sampling, Linux permissions usually need:
-
-```bash
-cat /proc/sys/kernel/perf_event_paranoid
-```
-
-to be `0` or lower, or equivalent privileges. Do not start the full dataset until `nsys status --environment` and a C01 dry run both succeed.
-
-## 5. Discover CPU events on each node
-
-Run once per CPU node:
-
-```bash
-bash scripts/discover_nsys_cpu.sh Intel_i7_13700K
-```
-
-or:
-
-```bash
-bash scripts/discover_nsys_cpu.sh Ryzen_9950X
-```
-
-The output is saved under:
-
-```text
-runs/<DEVICE>/environment/nsys_discovery/
-├── nsys_version.txt
-├── nsys_status_environment.txt
-├── cpu_core_events.txt
-├── os_events.txt
-└── cpu_metrics_help.txt
-```
-
-Inspect `cpu_core_events.txt` before choosing additional events. Event IDs and availability can differ between Intel and AMD.
-
-The default collector uses `1,2` as the initial CPU Cycles + Instructions Retired pair. Verify those IDs in the discovery output on every node before large-scale collection.
-
-## 6. Generate pilot input videos
-
-Default duration is 60 seconds:
-
-```bash
-bash scripts/generate_inputs.sh
-```
-
-For a 300-second source:
-
-```bash
-bash scripts/generate_inputs.sh 300
-```
-
-The script creates:
-
-```text
-inputs/input_1080p.mp4
-inputs/input_1440p.mp4
-inputs/input_4k.mp4
-```
-
-The three files contain the same synthetic `testsrc2` content at different resolutions. Scaling is completed before the benchmark, so resize work is not included in the measured encoding run.
-
-## 7. Record each CPU node environment
-
-Run once on each node:
-
-```bash
-bash scripts/collect_environment.sh Intel_i7_13700K
-```
-
-The environment record includes CPU, RAM, kernel, FFmpeg, Nsight Systems version/status, CPU event discovery, frequency-governor information, and storage metadata.
-
-## 8. Ground-truth baseline collection
-
-Baseline runs must not use Nsight Systems or any other profiler.
-
-Test C01 first:
-
-```bash
-python scripts/run_baseline.py \
-  --device Intel_i7_13700K \
-  --repeats 3 \
-  --only C01
-```
-
-Then run all 18:
-
-```bash
-python scripts/run_baseline.py \
-  --device Intel_i7_13700K \
-  --repeats 3
-```
-
-Each workload receives:
-
-```text
-runs/<DEVICE>/<WORKLOAD>/baseline_XX/
-├── ffmpeg.log
-└── summary.json
-
-runs/<DEVICE>/<WORKLOAD>/baseline_summary.json
-```
-
-Ground truth is the median of the successful no-profiler runs.
-
-## 9. Primary dry run: Nsight Systems
-
-Default pilot settings:
-
-- total profiling window: 35 s
-- first 5 s marked as warm-up for later exclusion
-- CPU event sampling interval: 100 ms
-- context-switch scope: FFmpeg process tree
-- CPU IP sampling: disabled by default to reduce overhead
-- input looped so fast configurations do not terminate before the collection window
-- CPU core events: `1,2` by default, subject to per-node verification
-- output: `.nsys-rep` + SQLite export
-
-Run C01:
-
-```bash
-python scripts/run_dryrun_nsys.py \
-  --device Intel_i7_13700K \
-  --only C01
-```
-
-If discovery shows additional event IDs that are supported and can be sampled together:
-
-```bash
-python scripts/run_dryrun_nsys.py \
-  --device Intel_i7_13700K \
-  --only C01 \
-  --cpu-core-events 1,2,<branch-id>,<branch-miss-id>
-```
-
-Do not guess event IDs; use the discovery output.
-
-Outputs:
-
-```text
-runs/<DEVICE>/<WORKLOAD>/dryrun_nsys_01/
-├── profile.nsys-rep
-├── profile.sqlite
-├── ffmpeg.log
-└── metadata.json
-```
-
-The SQLite schema can vary with Nsight Systems versions, so inspect the actual C01 export before implementing the final feature extractor:
-
-```bash
-python analysis/inspect_nsys_sqlite.py \
-  runs/Intel_i7_13700K/C01/dryrun_nsys_01/profile.sqlite
-```
-
-## 10. Candidate features
-
-The feature hierarchy is intentionally similar to the GPU project but does not assume that video encoding has a clean YOLO-like iteration period.
-
-### Core behavior
-
-```text
-CPU cycles rate
-instructions-retired rate
-IPC
-CPU scheduling / utilization behavior
-context-switch behavior
-```
-
-### Additional node-supported events
-
-When available:
-
-```text
-branches
-branch misses
-cache references
-cache misses
-page faults / selected OS events
-frequency-related events or metrics
-```
-
-### Temporal features
-
-For each time series after removing warm-up:
-
-```text
-mean
-std
-P10 / P50 / P90
-coefficient of variation
-trend
-peak
-burstiness
-```
-
-### Periodic/spectral features
-
-Experimental:
-
-```text
-autocorrelation peak
-dominant period
-period confidence
-FFT dominant frequency
-spectral concentration
-```
-
-The planned ablation remains:
-
-```text
-Aggregate
-vs.
-Aggregate + Temporal
-vs.
-Aggregate + Temporal + Periodic
-```
-
-The purpose is to test whether a marker-free periodic signature helps CPU encoding prediction, not to assume that one must exist.
-
-## 11. Recommended execution order
-
-```text
-1. git pull
-2. check_prerequisites.sh
-3. discover_nsys_cpu.sh <DEVICE>
-4. generate_inputs.sh 60
-5. collect_environment.sh <DEVICE>
-6. C01 baseline x3
-7. C01 Nsight Systems dry run
-8. inspect profile.nsys-rep / profile.sqlite
-9. confirm event availability and overhead
-10. collect C01-C18 on node A
-11. repeat on node B
-12. implement feature extraction / period analysis
-13. runtime/FPS prediction
-```
-
-Do not collect all 18 workloads until C01 has produced a valid `.nsys-rep`, SQLite export, and useful CPU event time series.
+公開 Git 只保存程式、manifest、文件與去識別化結果；影片、原始 runs、SQLite、Nsight reports、來源與 exports 透過離線封存或 SCP 管理。

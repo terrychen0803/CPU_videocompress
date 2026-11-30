@@ -1,0 +1,59 @@
+{
+  "dataset": "RTX3090_pilot_final",
+  "configurations": 48,
+  "ground_truth_runs": 144,
+  "dry_runs": 48,
+  "total_cells": 192,
+  "runtime_labels": 48,
+  "valid_feature_windows": 203,
+  "windows": {
+    "2": 48,
+    "5": 47,
+    "10": 41,
+    "20": 35,
+    "30": 32
+  },
+  "forced_kill": 0,
+  "conditional_acceptance": 0,
+  "resource_modes": {
+    "N": 24,
+    "Q2": 6,
+    "Q4": 6,
+    "Q8": 6,
+    "P4": 6
+  },
+  "pmu_sampling_ms": 100,
+  "rebin_ms": 500,
+  "min_pmu_coverage": 0.7,
+  "asset_manifest_sha256": "e55d4ac10420068d56c622692e2082ca77b9f9a07b41296a46cf2560b1d62a88",
+  "source_sha256": {
+    "pilot.py": "fe53f9b64d70dc02d4c7bfd7323df949d244977bac6f77dfaeca785c0a599581",
+    "pilot_recovery.py": "1dde95733480e918dd3bbb5cdc8de59761c44df6bf6f5c01ba3ff72de215c752",
+    "collect.sh": "3c06db69bb527be5cd85c40800d0c8dc7dad26132990da51451ee52335766f83",
+    "collect_recovery.sh": "2701caa3725cac78d72b45c1ea3c04fba80fdb22f88b06a61ae3195f933cb6f9",
+    "smoke_reference.py": "3476d51c31f589ffc0f4c25288a66934ca52ab6404713282e7169b8b8b4bb0c1",
+    "extract.py": "6725a00eb020c173f3465b0efb7259ab415f7258425e512b6bfa271364f140d2",
+    "extract_v22.py": "b2438be6e0dcdfcef7b9df70df8ebf4e216a4373e4b2752ce3ec1108d2aa1671",
+    "accept_cpu_dryrun.py": "7a9546f57bce024559ae7bd2797435a1291dc305dd4900f31a86a25e2dec7e50",
+    "fix_cpu_pilot_flush.py": "55371fbfc75ab6d4ff22fb71943da676a91447d7cd85457c4e6d302adb7161a2"
+  },
+  "run_config_sha256": {
+    "RTX3090_pilot_v21": "d00e8157cf9877d8aa4e0afa8d419833cf38cbc56ebecfb3a782543810bc94d6",
+    "RTX3090_pilot_recovery_01": "899e1c7cdf835cde3a4d5e8f660197551382934d974b14ea5086342820218242",
+    "RTX3090_pilot_final": "d00e8157cf9877d8aa4e0afa8d419833cf38cbc56ebecfb3a782543810bc94d6"
+  },
+  "recovery_profiles": [
+    "P12_Q2",
+    "P12_Q4",
+    "P18_Q2"
+  ],
+  "ground_truth_reused": true,
+  "provenance_verified": true,
+  "recomputed_from_read_only_sqlite": true,
+  "public_export": "allowlisted aggregate fields only",
+  "runtime_s": {
+    "min": 3.425093883,
+    "median": 53.610155021,
+    "max": 3776.966255202
+  }
+}
